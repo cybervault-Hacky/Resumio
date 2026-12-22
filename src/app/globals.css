@@ -178,3 +178,40 @@
     }
   }
 }
+
+/* ------------------------------------------------------- Landing motion */
+
+/* The hero preview rises into place on load with the same distance,
+   duration and easing as the entrance in olivierlarose/awwwards-landing-page,
+   moved to CSS so it needs no JavaScript. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(300px);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+.reveal-enter {
+  animation: hero-rise 0.6s cubic-bezier(0.33, 1, 0.68, 1) 0.1s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-enter {
+    animation: none;
+  }
+}
+
+/* The word and paragraph reveals are driven by framer-motion; without
+   JavaScript they never run, so show the text as it was written. */
+@media (scripting: none) {
+  .reveal-mask > span {
+    transform: none !important;
+  }
+
+  .reveal-fade {
+    opacity: 1 !important;
+  }
+}
