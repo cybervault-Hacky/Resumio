@@ -32,7 +32,10 @@ export default async function ResumesPage() {
           {entitlements.plan === "free" ? (
             <>
               The Free plan includes {limit} saved resume.{" "}
-              <Link href="/dashboard/billing" className="font-medium text-primary underline underline-offset-2">
+              <Link
+                href="/dashboard/billing"
+                className="font-medium text-primary underline underline-offset-2"
+              >
                 See upgrades
               </Link>{" "}
               to keep a version for each application.

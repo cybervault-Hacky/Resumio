@@ -20,7 +20,7 @@ import { AiButton } from "./ai-button";
 import { ITEM_FORMS, type FieldSpec } from "./item-forms";
 import { Reorder } from "./reorder";
 
-export type Change = (update: (document: ResumeDocument) => ResumeDocument) => void;
+export type Change<T = ResumeDocument> = (update: (document: T) => T) => void;
 
 interface ItemFieldsProps {
   section: ListSection;

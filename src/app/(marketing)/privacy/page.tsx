@@ -5,7 +5,8 @@ import { env } from "@/lib/env";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "What Resumio stores, what is sent to Google Gemini when you use AI, and how to delete your data.",
+  description:
+    "What Resumio stores, what is sent to Google Gemini when you use AI, and how to delete your data.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -28,8 +29,8 @@ export default function PrivacyPage() {
             read your password.
           </li>
           <li>
-            <strong>Profile and documents:</strong> the contact details, resumes and cover letters you
-            write, and the job descriptions you save with a cover letter.
+            <strong>Profile and documents:</strong> the contact details, resumes and cover letters you write,
+            and the job descriptions you save with a cover letter.
           </li>
           <li>
             <strong>AI usage:</strong> which feature you used, when, whether it worked and how much text was
@@ -61,8 +62,8 @@ export default function PrivacyPage() {
             for advertising or use your documents to train AI models.
           </p>
           <p>
-            We process it because you asked us to provide the service and agreed to this policy, and where
-            the law requires us to keep records.
+            We process it because you asked us to provide the service and agreed to this policy, and where the
+            law requires us to keep records.
           </p>
         </>
       ),
@@ -98,8 +99,8 @@ export default function PrivacyPage() {
               We currently use the unpaid Gemini service. Under Google’s terms, Google may use the text sent
               and the replies to improve its products, and human reviewers may read some of it after it has
               been separated from the account it came from. Do not include confidential or sensitive
-              information in anything you send to the AI. If you prefer not to share this text with Google,
-              do not use the AI features. Everything else works without them.
+              information in anything you send to the AI. If you prefer not to share this text with Google, do
+              not use the AI features. Everything else works without them.
             </p>
           )}
           <p>
@@ -150,9 +151,8 @@ export default function PrivacyPage() {
             <strong>Resumes, cover letters and profile:</strong> until you delete them or your account.
           </li>
           <li>
-            <strong>Account deletion:</strong> removes your account, profile, resumes, cover letters, AI
-            usage records, contact messages sent while logged in, and login sessions from our database
-            immediately.
+            <strong>Account deletion:</strong> removes your account, profile, resumes, cover letters, AI usage
+            records, contact messages sent while logged in, and login sessions from our database immediately.
           </li>
           <li>
             <strong>Payment records:</strong> kept after account deletion without your name or email, because
@@ -192,8 +192,8 @@ export default function PrivacyPage() {
       body: (
         <p>
           We use one cookie, which keeps you logged in. If a change to a document cannot be saved, a copy is
-          kept in your browser until it has been, and it is removed when you log out. There are no
-          advertising or analytics cookies. Razorpay sets its own cookies if you open the payment window.
+          kept in your browser until it has been, and it is removed when you log out. There are no advertising
+          or analytics cookies. Razorpay sets its own cookies if you open the payment window.
         </p>
       ),
     },

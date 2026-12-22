@@ -106,8 +106,8 @@ export function ResumeActions({ id, title }: { id: string; title: string }) {
         confirmLabel="Delete resume"
         onConfirm={remove}
       >
-        <strong className="font-semibold break-words text-ink">{title}</strong> will be deleted for good.
-        This cannot be undone.
+        <strong className="font-semibold break-words text-ink">{title}</strong> will be deleted for good. This
+        cannot be undone.
       </ConfirmDialog>
     </div>
   );

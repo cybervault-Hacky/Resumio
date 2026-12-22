@@ -12,8 +12,8 @@ export function PreviewShowcase() {
     <section className="bg-desk">
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <SectionHeading title="The page updates as you type" className="mb-10">
-          Change the details below to try it. The preview and the PDF are made from the same layout, so
-          what you see is what you download.
+          Change the details below to try it. The preview and the PDF are made from the same layout, so what
+          you see is what you download.
         </SectionHeading>
         <LiveDemo
           initial={{

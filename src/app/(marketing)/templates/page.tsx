@@ -52,7 +52,9 @@ export default function TemplatesPage() {
                 Use this template
               </ButtonLink>
             </div>
-            <div className={cn("shadow-paper lg:col-span-6", i % 2 === 0 ? "lg:col-start-7" : "lg:col-start-1")}>
+            <div
+              className={cn("shadow-paper lg:col-span-6", i % 2 === 0 ? "lg:col-start-7" : "lg:col-start-1")}
+            >
               <PageSvg
                 page={layoutResume({ ...SAMPLE_RESUME, templateId: template.id }).pages[0]!}
                 label={`Example resume in the ${template.name} template`}

@@ -64,19 +64,27 @@ export async function listResumes(userId: string, limit = 100): Promise<StoredRe
   const sections = await db
     .select()
     .from(resumeSections)
-    .where(inArray(resumeSections.resumeId, rows.map((row) => row.id)))
+    .where(
+      inArray(
+        resumeSections.resumeId,
+        rows.map((row) => row.id),
+      ),
+    )
     .orderBy(asc(resumeSections.position));
   const byResume = Map.groupBy(sections, (section) => section.resumeId);
   return rows.map((row) => toStored(row, byResume.get(row.id) ?? []));
 }
 
-/** Titles only, for pickers. */
-export async function listResumeTitles(userId: string): Promise<{ id: string; title: string }[]> {
-  return db
-    .select({ id: resumes.id, title: resumes.title })
+/** Titles and templates, for pickers. */
+export async function listResumeTitles(
+  userId: string,
+): Promise<{ id: string; title: string; templateId: TemplateId }[]> {
+  const rows = await db
+    .select({ id: resumes.id, title: resumes.title, templateId: resumes.templateId })
     .from(resumes)
     .where(eq(resumes.userId, userId))
     .orderBy(desc(resumes.updatedAt));
+  return rows.map((row) => ({ ...row, templateId: row.templateId as TemplateId }));
 }
 
 /** Returns null when the resume does not exist or belongs to someone else. */
@@ -212,7 +220,10 @@ export async function saveResume(
 
     // Only sections that changed are written, because autosave runs often.
     const stored = new Map(
-      (await tx.select().from(resumeSections).where(eq(resumeSections.resumeId, id))).map((row) => [row.id, row]),
+      (await tx.select().from(resumeSections).where(eq(resumeSections.resumeId, id))).map((row) => [
+        row.id,
+        row,
+      ]),
     );
     const keep = sections.map((section) => section.id);
     await tx
@@ -222,7 +233,10 @@ export async function saveResume(
       .map((section, i) => sectionValues(id, section, i))
       .filter((next) => {
         const row = stored.get(next.id);
-        return !row || !isDeepStrictEqual({ ...row, createdAt: 0, updatedAt: 0 }, { ...next, createdAt: 0, updatedAt: 0 });
+        return (
+          !row ||
+          !isDeepStrictEqual({ ...row, createdAt: 0, updatedAt: 0 }, { ...next, createdAt: 0, updatedAt: 0 })
+        );
       });
     if (changed.length > 0) {
       await tx

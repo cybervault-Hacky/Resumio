@@ -25,7 +25,11 @@ describe("toLines", () => {
 
 describe("splitSkills", () => {
   it("does not cut inside brackets", () => {
-    expect(splitSkills("SQL, Python (pandas, NumPy); Excel")).toEqual(["SQL", "Python (pandas, NumPy)", "Excel"]);
+    expect(splitSkills("SQL, Python (pandas, NumPy); Excel")).toEqual([
+      "SQL",
+      "Python (pandas, NumPy)",
+      "Excel",
+    ]);
   });
 });
 

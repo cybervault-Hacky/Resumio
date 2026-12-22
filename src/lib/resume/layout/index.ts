@@ -56,7 +56,9 @@ function composeSection(c: Composer, templateId: TemplateId, section: Section, i
   const entries = toEntries(section);
   if (entries.length === 0) return false;
   heading();
-  const isShort = entries.every(({ lines, place, note, link }) => lines.length === 0 && !place && !note && !link);
+  const isShort = entries.every(
+    ({ lines, place, note, link }) => lines.length === 0 && !place && !note && !link,
+  );
   entries.forEach((entry, i) => design.entry(c, entry, { isFirst: i === 0, isShort }));
   return true;
 }

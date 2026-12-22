@@ -20,7 +20,9 @@ function applyValues(values: DemoValues): ResumeDocument {
         const [latest, ...older] = section.content.items;
         return {
           ...section,
-          content: { items: [{ ...latest!, role: values.headline, description: values.description }, ...older] },
+          content: {
+            items: [{ ...latest!, role: values.headline, description: values.description }, ...older],
+          },
         };
       }
       return section;

@@ -12,7 +12,10 @@ import { text } from "@/lib/resume/schema";
 const schema = z.object({
   name: text(100).refine((value) => value.trim(), "Enter your name."),
   email: z.email("Enter a valid email address.").max(254),
-  message: text(4000).refine((value) => value.trim().length >= 10, "Write a message of at least 10 characters."),
+  message: text(4000).refine(
+    (value) => value.trim().length >= 10,
+    "Write a message of at least 10 characters.",
+  ),
   /** Hidden from people. Only automated form fillers complete it. */
   website: z.string().max(200).optional(),
 });
@@ -40,7 +43,10 @@ export const POST = publicRoute(async ({ request }) => {
           text: `${message}\n\nFrom: ${name} <${input.email}>`,
         });
       } catch (error) {
-        console.error("[contact] forwarding failed, the message is in contact_messages:", (error as Error).message);
+        console.error(
+          "[contact] forwarding failed, the message is in contact_messages:",
+          (error as Error).message,
+        );
       }
     });
   }

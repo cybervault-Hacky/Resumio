@@ -30,7 +30,9 @@ export default async function NewResumePage({ searchParams }: PageProps<"/dashbo
           title={`Your plan includes ${entitlements.limits.resumes} saved ${entitlements.limits.resumes === 1 ? "resume" : "resumes"}`}
           action={
             <div className="flex flex-wrap gap-3">
-              {entitlements.plan === "free" && <ButtonLink href="/dashboard/billing">See upgrades</ButtonLink>}
+              {entitlements.plan === "free" && (
+                <ButtonLink href="/dashboard/billing">See upgrades</ButtonLink>
+              )}
               <ButtonLink href="/dashboard/resumes" variant="secondary">
                 Go to your resumes
               </ButtonLink>

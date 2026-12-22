@@ -35,8 +35,8 @@ export function Hero() {
             <span className="block">Build your future.</span>
           </h1>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
-            Type rough notes about what you did. Resumio helps you word them with AI, sets them on a
-            clean A4 page, and gives you a PDF ready to send.
+            Type rough notes about what you did. Resumio helps you word them with AI, sets them on a clean A4
+            page, and gives you a PDF ready to send.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <ButtonLink href={CREATE_RESUME_HREF} size="lg">

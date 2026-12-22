@@ -55,7 +55,10 @@ export function contactLines(personal: Personal): Contact[] {
   ];
   return [
     { text: email, href: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? `mailto:${email}` : undefined },
-    { text: phone, href: /\d{6,}/.test(phone.replace(/\D/g, "")) ? `tel:${phone.replace(/[^\d+]/g, "")}` : undefined },
+    {
+      text: phone,
+      href: /\d{6,}/.test(phone.replace(/\D/g, "")) ? `tel:${phone.replace(/[^\d+]/g, "")}` : undefined,
+    },
     { text: personal.location.trim() },
     ...links.map((link) => ({ text: displayUrl(link), href: toHref(link) })),
   ].filter((contact) => contact.text);

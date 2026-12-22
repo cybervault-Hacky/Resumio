@@ -13,9 +13,7 @@ export default async function ForgotPasswordPage() {
   return (
     <>
       <AuthHeading title="Reset your password">
-        {isEmailConfigured
-          ? "Enter the email you signed up with and we will send you a link."
-          : undefined}
+        {isEmailConfigured ? "Enter the email you signed up with and we will send you a link." : undefined}
       </AuthHeading>
       {isEmailConfigured ? (
         <ForgotPasswordForm />

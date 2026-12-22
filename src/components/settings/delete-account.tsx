@@ -47,7 +47,11 @@ export function DeleteAccount({ hasSubscription }: { hasSubscription: boolean })
             be recovered.{hasSubscription && " Your Pro subscription will be cancelled."}
           </p>
           {error && <Notice tone="danger">{error}</Notice>}
-          <PasswordField label="Enter your password to confirm" name="password" autoComplete="current-password" />
+          <PasswordField
+            label="Enter your password to confirm"
+            name="password"
+            autoComplete="current-password"
+          />
           <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
             <Button variant="secondary" onClick={close} disabled={pending}>
               Keep account

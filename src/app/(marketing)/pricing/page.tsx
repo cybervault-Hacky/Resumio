@@ -21,7 +21,11 @@ const ROWS: { label: string; free: string | boolean; paid: string | boolean }[] 
   { label: "Templates", free: String(freeTemplates), paid: `All ${TEMPLATES.length}` },
   { label: "Live A4 preview and autosave", free: true, paid: true },
   { label: "PDF downloads without a watermark", free: true, paid: true },
-  { label: "AI requests per month", free: String(free.aiRequestsPerMonth), paid: String(paid.aiRequestsPerMonth) },
+  {
+    label: "AI requests per month",
+    free: String(free.aiRequestsPerMonth),
+    paid: String(paid.aiRequestsPerMonth),
+  },
   { label: "AI drafts for summaries, bullet points and skills", free: true, paid: true },
   { label: "AI rewriting of text you already have", free: free.aiImprove, paid: paid.aiImprove },
   { label: "ATS checker", free: free.atsChecker, paid: paid.atsChecker },

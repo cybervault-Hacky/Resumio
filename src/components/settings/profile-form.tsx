@@ -58,8 +58,21 @@ export function ProfileForm({ name, email, profile }: { name: string; email: str
     <form method="post" onSubmit={submit} className="flex flex-col gap-5">
       {error && <Notice tone="danger">{error}</Notice>}
       <div className="grid gap-5 sm:grid-cols-2">
-        <TextField label="Full name" name="name" defaultValue={name} maxLength={100} autoComplete="name" required />
-        <TextField label="Email" value={email} readOnly disabled hint="Used to log in. It cannot be changed here." />
+        <TextField
+          label="Full name"
+          name="name"
+          defaultValue={name}
+          maxLength={100}
+          autoComplete="name"
+          required
+        />
+        <TextField
+          label="Email"
+          value={email}
+          readOnly
+          disabled
+          hint="Used to log in. It cannot be changed here."
+        />
         <TextField
           label="Job title"
           name="headline"
@@ -67,11 +80,42 @@ export function ProfileForm({ name, email, profile }: { name: string; email: str
           maxLength={120}
           autoComplete="organization-title"
         />
-        <TextField label="Phone" name="phone" type="tel" defaultValue={profile.phone} maxLength={40} autoComplete="tel" />
-        <TextField label="Location" name="location" defaultValue={profile.location} maxLength={120} placeholder="City, State" />
-        <TextField label="Website" name="website" defaultValue={profile.website} maxLength={300} autoCapitalize="none" />
-        <TextField label="LinkedIn" name="linkedin" defaultValue={profile.linkedin} maxLength={300} autoCapitalize="none" />
-        <TextField label="GitHub" name="github" defaultValue={profile.github} maxLength={300} autoCapitalize="none" />
+        <TextField
+          label="Phone"
+          name="phone"
+          type="tel"
+          defaultValue={profile.phone}
+          maxLength={40}
+          autoComplete="tel"
+        />
+        <TextField
+          label="Location"
+          name="location"
+          defaultValue={profile.location}
+          maxLength={120}
+          placeholder="City, State"
+        />
+        <TextField
+          label="Website"
+          name="website"
+          defaultValue={profile.website}
+          maxLength={300}
+          autoCapitalize="none"
+        />
+        <TextField
+          label="LinkedIn"
+          name="linkedin"
+          defaultValue={profile.linkedin}
+          maxLength={300}
+          autoCapitalize="none"
+        />
+        <TextField
+          label="GitHub"
+          name="github"
+          defaultValue={profile.github}
+          maxLength={300}
+          autoCapitalize="none"
+        />
       </div>
       <Button type="submit" pending={pending} className="w-full sm:w-auto sm:self-start">
         Save profile

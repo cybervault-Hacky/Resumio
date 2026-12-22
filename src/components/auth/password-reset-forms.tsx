@@ -30,8 +30,8 @@ export function ForgotPasswordForm() {
   if (requestedFor) {
     return (
       <Notice tone="success">
-        If <strong className="font-semibold break-all">{requestedFor}</strong> has an account, a reset
-        link is on its way. It expires in one hour. Check your spam folder if you do not see it.
+        If <strong className="font-semibold break-all">{requestedFor}</strong> has an account, a reset link is
+        on its way. It expires in one hour. Check your spam folder if you do not see it.
       </Notice>
     );
   }

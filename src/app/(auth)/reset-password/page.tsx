@@ -19,9 +19,7 @@ export default async function ResetPasswordPage({ searchParams }: PageProps<"/re
         <ResetPasswordForm token={token} />
       ) : (
         <div className="flex flex-col gap-5">
-          <Notice tone="warning">
-            This reset link has expired or was already used. Request a new one.
-          </Notice>
+          <Notice tone="warning">This reset link has expired or was already used. Request a new one.</Notice>
           <ButtonLink href="/forgot-password">Request a new link</ButtonLink>
         </div>
       )}

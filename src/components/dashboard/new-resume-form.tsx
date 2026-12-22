@@ -55,7 +55,9 @@ export function NewResumeForm({ templates, initial }: { templates: TemplateChoic
               key={template.id}
               className={cn(
                 "relative flex cursor-pointer flex-col overflow-hidden rounded-xl border bg-surface has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary",
-                templateId === template.id ? "border-primary ring-1 ring-primary" : "border-line hover:border-field",
+                templateId === template.id
+                  ? "border-primary ring-1 ring-primary"
+                  : "border-line hover:border-field",
                 template.locked && "cursor-not-allowed",
               )}
             >
@@ -81,7 +83,9 @@ export function NewResumeForm({ templates, initial }: { templates: TemplateChoic
             </label>
           ))}
         </div>
-        <p className="mt-3 text-sm text-muted">You can switch template at any time without losing anything.</p>
+        <p className="mt-3 text-sm text-muted">
+          You can switch template at any time without losing anything.
+        </p>
       </fieldset>
       <Button type="submit" pending={pending} className="w-full sm:w-auto sm:self-start">
         Create resume

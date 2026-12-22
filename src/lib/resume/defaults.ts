@@ -1,11 +1,4 @@
-import type {
-  ItemOf,
-  ListSectionType,
-  Personal,
-  Section,
-  SectionOf,
-  SectionType,
-} from "./schema";
+import type { ItemOf, ListSectionType, Personal, Section, SectionOf, SectionType } from "./schema";
 
 export const SECTION_TITLES: Record<SectionType, string> = {
   personal: "Personal Information",

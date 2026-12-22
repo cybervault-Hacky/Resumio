@@ -48,8 +48,8 @@ export default function TermsPage() {
         <>
           <p>
             Suggestions are written by Google Gemini from the details you provide. They can contain mistakes.
-            Read every suggestion before you use it, and remove anything that is not true. You are
-            responsible for what you send to an employer.
+            Read every suggestion before you use it, and remove anything that is not true. You are responsible
+            for what you send to an employer.
           </p>
           <p>
             Each plan includes a monthly number of AI requests. AI features depend on Google and can be slow,

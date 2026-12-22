@@ -28,8 +28,7 @@ export const env = {
   /** Header in which the hosting platform puts the visitor's address. */
   clientIpHeader: (read("CLIENT_IP_HEADER") ?? "x-forwarded-for").toLowerCase(),
   /** True for `next dev` shown inside another site, such as a cloud workspace preview. */
-  isEmbeddedDevPreview:
-    process.env.NODE_ENV === "development" && Boolean(read("DEV_ALLOWED_ORIGINS")),
+  isEmbeddedDevPreview: process.env.NODE_ENV === "development" && Boolean(read("DEV_ALLOWED_ORIGINS")),
 
   gemini: {
     apiKey: read("GEMINI_API_KEY"),

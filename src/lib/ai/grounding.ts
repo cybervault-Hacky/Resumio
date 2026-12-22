@@ -50,8 +50,11 @@ const CLAIMS = [
   /\baccredit\w+/i,
   /\baward\w*/i,
   /\bdegrees?\b/i,
-  /\b(?:bachelor\w*|b\.?\s?(?:a|sc|com|tech|e|ed|arch|pharm)\b)/i,
-  /\b(?:masters?\s+(?:of|in|degree)|master['’]s|m\.?\s?(?:a|sc|com|tech|phil)\b)/i,
+  // Short forms need a dot or space after the letter, so prose such as "be" and "bed" is not a degree.
+  /\b(?:bachelor\w*|b(?:\.\s?|\s)(?:sc|com|tech|arch|pharm|e|a|ed|ca)\b|b(?:sc|com|tech|arch|pharm)\b)/i,
+  // Uppercase on its own: "BE", "BA".
+  /\bBE\b|\bBA\b|\bMA\b/,
+  /\b(?:masters?\s+(?:of|in|degree)|master['’]s|m(?:\.\s?|\s)(?:sc|com|tech|phil|a)\b|m(?:sc|com|tech|phil)\b)/i,
   /\bmba\b/i,
   /\b(?:ph\.?\s?d\b|doctora\w+)/i,
   /\bdiplomas?\b/i,

@@ -132,7 +132,13 @@ export const SAMPLE_RESUME: ResumeDocument = {
       isVisible: true,
       content: {
         items: [
-          { id: id(71), name: "Power BI Data Analyst Associate", issuer: "Microsoft", date: "2024", link: "" },
+          {
+            id: id(71),
+            name: "Power BI Data Analyst Associate",
+            issuer: "Microsoft",
+            date: "2024",
+            link: "",
+          },
         ],
       },
     },

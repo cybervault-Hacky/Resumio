@@ -9,6 +9,7 @@ import { Menu } from "@/components/ui/menu";
 import { TEMPLATES, templateName } from "@/config/templates";
 import { cn } from "@/lib/cn";
 import { layoutResume } from "@/lib/resume/layout";
+import type { Page } from "@/lib/resume/layout";
 import type { Density, ResumeDocument, TemplateId } from "@/lib/resume/schema";
 import type { Change } from "./item-list";
 
@@ -18,24 +19,20 @@ const DENSITY_LABELS: Record<Density, string> = {
   relaxed: "Relaxed",
 };
 
-/** Shows the user's own first page in each design. */
-function TemplateChoices({
-  document,
-  allowPro,
-  onChoose,
-}: {
-  document: ResumeDocument;
+interface TemplateChoicesProps {
+  /** One first page per template, in the order of `TEMPLATES`. */
+  pages: Page[];
+  current: TemplateId;
   allowPro: boolean;
   onChoose: (id: TemplateId) => void;
-}) {
-  const previews = useMemo(
-    () => TEMPLATES.map((template) => layoutResume({ ...document, templateId: template.id }).pages[0]!),
-    [document],
-  );
+}
+
+/** Shows the user's own first page in each design. */
+export function TemplateChoices({ pages, current, allowPro, onChoose }: TemplateChoicesProps) {
   return (
     <div className="grid grid-cols-3 items-start gap-3">
       {TEMPLATES.map((template, i) => {
-        const isCurrent = document.templateId === template.id;
+        const isCurrent = current === template.id;
         const isLocked = template.tier === "pro" && !allowPro;
         return (
           <button
@@ -53,7 +50,7 @@ function TemplateChoices({
                 isLocked && "opacity-55",
               )}
             >
-              <PageSvg page={previews[i]!} />
+              <PageSvg page={pages[i]!} />
             </span>
             <span className="mt-1.5 flex items-start gap-1.5 text-sm leading-snug font-medium">
               {isCurrent && <Check className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />}
@@ -70,6 +67,51 @@ function TemplateChoices({
   );
 }
 
+interface TemplateMenuProps extends TemplateChoicesProps {
+  align?: "left" | "right";
+}
+
+/** The template picker, shared by the resume and cover letter editors. */
+export function TemplateMenu({ pages, current, allowPro, onChoose, align = "right" }: TemplateMenuProps) {
+  return (
+    <Menu
+      label={`Template: ${templateName(current)}`}
+      align={align}
+      className="w-[min(30rem,calc(100vw-1.5rem))] p-3"
+      triggerClassName={buttonClass("secondary", "sm")}
+      trigger={
+        <>
+          <LayoutTemplate className="size-4 text-muted" aria-hidden="true" />
+          {templateName(current)}
+          <ChevronDown className="size-4 text-muted" aria-hidden="true" />
+        </>
+      }
+    >
+      {(close) => (
+        <>
+          <TemplateChoices
+            pages={pages}
+            current={current}
+            allowPro={allowPro}
+            onChoose={(id) => {
+              onChoose(id);
+              close();
+            }}
+          />
+          {!allowPro && (
+            <p className="mt-3 border-t border-line pt-3 text-sm text-muted">
+              Executive Professional is part of Pro and Lifetime.{" "}
+              <Link href="/dashboard/billing" className="font-medium text-primary hover:underline">
+                See upgrades
+              </Link>
+            </p>
+          )}
+        </>
+      )}
+    </Menu>
+  );
+}
+
 interface DesignControlsProps {
   document: ResumeDocument;
   allowPro: boolean;
@@ -78,42 +120,19 @@ interface DesignControlsProps {
 }
 
 export function DesignControls({ document, allowPro, change, align }: DesignControlsProps) {
+  const pages = useMemo(
+    () => TEMPLATES.map((template) => layoutResume({ ...document, templateId: template.id }).pages[0]!),
+    [document],
+  );
   return (
     <div className="flex items-center gap-2">
-      <Menu
-        label={`Template: ${templateName(document.templateId)}`}
+      <TemplateMenu
+        pages={pages}
+        current={document.templateId}
+        allowPro={allowPro}
         align={align}
-        className="w-[min(30rem,calc(100vw-1.5rem))] p-3"
-        triggerClassName={buttonClass("secondary", "sm")}
-        trigger={
-          <>
-            <LayoutTemplate className="size-4 text-muted" aria-hidden="true" />
-            {templateName(document.templateId)}
-            <ChevronDown className="size-4 text-muted" aria-hidden="true" />
-          </>
-        }
-      >
-        {(close) => (
-          <>
-            <TemplateChoices
-              document={document}
-              allowPro={allowPro}
-              onChoose={(templateId) => {
-                change((current) => ({ ...current, templateId }));
-                close();
-              }}
-            />
-            {!allowPro && (
-              <p className="mt-3 border-t border-line pt-3 text-sm text-muted">
-                Executive Professional is part of Pro and Lifetime.{" "}
-                <Link href="/dashboard/billing" className="font-medium text-primary hover:underline">
-                  See upgrades
-                </Link>
-              </p>
-            )}
-          </>
-        )}
-      </Menu>
+        onChoose={(templateId) => change((current) => ({ ...current, templateId }))}
+      />
       <div className="relative">
         <select
           aria-label="Spacing"

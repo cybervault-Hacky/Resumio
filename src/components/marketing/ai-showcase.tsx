@@ -14,12 +14,12 @@ export function AiShowcase() {
     <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
       <div>
         <SectionHeading title="AI that asks before it assumes">
-          Suggestions come only from what you tell it. It will not add an employer, a degree or a number
-          you did not give. When something important is missing, it asks.
+          Suggestions come only from what you tell it. It will not add an employer, a degree or a number you
+          did not give. When something important is missing, it asks.
         </SectionHeading>
         <p className="mt-4 max-w-xl leading-relaxed text-muted">
-          Use it for summaries, work and project descriptions, achievements and skills. You decide what
-          goes on the page, and everything stays editable.
+          Use it for summaries, work and project descriptions, achievements and skills. You decide what goes
+          on the page, and everything stays editable.
         </p>
       </div>
       <figure className="overflow-hidden rounded-xl border border-line bg-surface">

@@ -100,7 +100,9 @@ export const auth = betterAuth({
     // The built-in limiter counts per address. This one stops guessing spread over many.
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path !== "/sign-in/email" || !env.isProduction) return;
-      const email = String(ctx.body?.email ?? "").toLowerCase().slice(0, 254);
+      const email = String(ctx.body?.email ?? "")
+        .toLowerCase()
+        .slice(0, 254);
       try {
         await enforceRateLimit(`login:${email}`, { limit: 20, windowSeconds: 15 * MINUTE });
       } catch (error) {

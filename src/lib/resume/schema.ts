@@ -25,16 +25,17 @@ export const MAX_CUSTOM_SECTIONS = 6;
 
 /** Removes characters PostgreSQL and PDF cannot hold. Tabs and line breaks stay. */
 function clean(value: string): string {
-  return (
-    value
-      .replace(/\r\n?/g, "\n")
-      .replace(/[\u0000-\u0008\u000b-\u001f\u007f\ufffe\uffff]/g, "")
-      .toWellFormed()
-  );
+  return value
+    .replace(/\r\n?/g, "\n")
+    .replace(/[\u0000-\u0008\u000b-\u001f\u007f\ufffe\uffff]/g, "")
+    .toWellFormed();
 }
 
 export const text = (max: number) =>
-  z.string().max(max, `Keep this under ${max.toLocaleString("en-IN")} characters.`).transform(clean);
+  z
+    .string()
+    .max(max, `Keep this under ${max.toLocaleString("en-IN")} characters.`)
+    .transform(clean);
 
 const id = z.uuid("An entry has an invalid id.");
 
@@ -106,9 +107,7 @@ const list = <T extends ListSectionType>(type: T) =>
     ...base,
     type: z.literal(type),
     content: z.object({
-      items: z
-        .array(itemSchemas[type])
-        .max(MAX_ITEMS, `A section can hold up to ${MAX_ITEMS} entries.`),
+      items: z.array(itemSchemas[type]).max(MAX_ITEMS, `A section can hold up to ${MAX_ITEMS} entries.`),
     }),
   });
 
@@ -134,7 +133,10 @@ export const resumeDocumentSchema = z
     title: text(LIMITS.title).refine((value) => value.trim().length > 0, "Give this resume a name."),
     templateId: z.enum(TEMPLATE_IDS, "Choose one of the available templates."),
     density: z.enum(DENSITIES, "Choose one of the spacing options."),
-    sections: z.array(sectionSchema).min(1).max(SECTION_TYPES.length + MAX_CUSTOM_SECTIONS),
+    sections: z
+      .array(sectionSchema)
+      .min(1)
+      .max(SECTION_TYPES.length + MAX_CUSTOM_SECTIONS),
   })
   .superRefine(({ sections }, ctx) => {
     const fail = (message: string) => ctx.addIssue({ code: "custom", message, path: ["sections"] });

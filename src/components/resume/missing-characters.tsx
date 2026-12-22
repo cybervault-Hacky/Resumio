@@ -6,8 +6,9 @@ export function MissingCharacters({ characters }: { characters: string[] }) {
   const isOne = characters.length === 1;
   return (
     <Notice tone="warning">
-      This template cannot print {isOne ? "this character" : "these characters"}, so {isOne ? "it is" : "they are"}{" "}
-      left out: <span className="font-semibold">{characters.slice(0, 20).join(" ")}</span>
+      This template cannot print {isOne ? "this character" : "these characters"}, so{" "}
+      {isOne ? "it is" : "they are"} left out:{" "}
+      <span className="font-semibold">{characters.slice(0, 20).join(" ")}</span>
       {characters.length > 20 && " and others"}. Resumio prints Latin letters, not Devanagari or other Indian
       scripts.
     </Notice>

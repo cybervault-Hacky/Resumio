@@ -37,9 +37,30 @@ export function ContactForm() {
       {error && !["name", "email", "message"].includes(error.field) && (
         <Notice tone="danger">{error.message}</Notice>
       )}
-      <TextField label="Name" name="name" autoComplete="name" maxLength={100} required error={fieldError("name")} />
-      <TextField label="Email" name="email" type="email" autoComplete="email" required error={fieldError("email")} />
-      <TextAreaField label="Message" name="message" rows={6} maxLength={4000} required error={fieldError("message")} />
+      <TextField
+        label="Name"
+        name="name"
+        autoComplete="name"
+        maxLength={100}
+        required
+        error={fieldError("name")}
+      />
+      <TextField
+        label="Email"
+        name="email"
+        type="email"
+        autoComplete="email"
+        required
+        error={fieldError("email")}
+      />
+      <TextAreaField
+        label="Message"
+        name="message"
+        rows={6}
+        maxLength={4000}
+        required
+        error={fieldError("message")}
+      />
       <div className="hidden" aria-hidden="true">
         <label>
           Website
