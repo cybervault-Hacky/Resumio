@@ -35,10 +35,31 @@ export function clearDraft(id: string): void {
   }
 }
 
+const JOB_DESCRIPTION = `${PREFIX}job-description`;
+
+/** The text last pasted into the ATS checker. Forgotten when the tab is closed. */
+export function readJobDescription(): string {
+  try {
+    return sessionStorage.getItem(JOB_DESCRIPTION) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+export function writeJobDescription(value: string): void {
+  try {
+    sessionStorage.setItem(JOB_DESCRIPTION, value);
+  } catch {
+    // Without storage the text is simply gone after leaving the page.
+  }
+}
+
 export function clearAllDrafts(): void {
   try {
-    for (const key of Object.keys(localStorage)) {
-      if (key.startsWith(PREFIX)) localStorage.removeItem(key);
+    for (const storage of [localStorage, sessionStorage]) {
+      for (const key of Object.keys(storage)) {
+        if (key.startsWith(PREFIX)) storage.removeItem(key);
+      }
     }
   } catch {
     // Storage is blocked, so there is nothing to clear.

@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { Copy, Download, Ellipsis, Eye, Pencil, Trash2 } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Copy, Download, Ellipsis, Eye, Pencil, ScanSearch, Trash2 } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/dialog";
 import { Menu, menuItemClass } from "@/components/ui/menu";
@@ -15,6 +15,7 @@ import { useDownload } from "./use-download";
 
 export function ResumeActions({ id, title }: { id: string; title: string }) {
   const router = useRouter();
+  const isPreviewPage = usePathname() === `/dashboard/resumes/${id}`;
   const [confirming, setConfirming] = useState(false);
   const [duplicating, setDuplicating] = useState(false);
   const { download, pending: downloading } = useDownload();
@@ -36,7 +37,8 @@ export function ResumeActions({ id, title }: { id: string; title: string }) {
     await api(`/api/resumes/${id}`, { method: "DELETE" });
     clearDraft(id);
     toast("Resume deleted.");
-    router.refresh();
+    if (isPreviewPage) router.replace("/dashboard/resumes");
+    else router.refresh();
   }
 
   return (
@@ -61,9 +63,15 @@ export function ResumeActions({ id, title }: { id: string; title: string }) {
       >
         {(close) => (
           <>
-            <Link href={`/dashboard/resumes/${id}`} className={menuItemClass}>
-              <Eye className="size-4 text-muted" aria-hidden="true" />
-              Preview
+            {!isPreviewPage && (
+              <Link href={`/dashboard/resumes/${id}`} className={menuItemClass}>
+                <Eye className="size-4 text-muted" aria-hidden="true" />
+                Preview
+              </Link>
+            )}
+            <Link href={`/dashboard/ats?resume=${id}`} className={menuItemClass}>
+              <ScanSearch className="size-4 text-muted" aria-hidden="true" />
+              ATS check
             </Link>
             <button
               type="button"
