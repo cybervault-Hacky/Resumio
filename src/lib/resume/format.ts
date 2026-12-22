@@ -1,9 +1,10 @@
 import type { Personal } from "./schema";
 
+/** "Apr 2021 – Present", or a single date when both are the same or only one is given. */
 export function dateRange(start: string, end: string, isCurrent = false): string {
   const from = start.trim();
   const to = isCurrent ? "Present" : end.trim();
-  return [from, to].filter(Boolean).join(" – ");
+  return [...new Set([from, to])].filter(Boolean).join(" – ");
 }
 
 /** Splits a description into its lines, without the bullet characters people paste in. */
