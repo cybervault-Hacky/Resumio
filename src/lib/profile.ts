@@ -1,18 +1,11 @@
 import "server-only";
 import { eq } from "drizzle-orm";
-import { z } from "zod";
+import type { z } from "zod";
 import { db } from "@/db";
 import { profiles } from "@/db/schema";
-import { text } from "@/lib/resume/schema";
+import { personalSchema } from "@/lib/resume/schema";
 
-export const profileSchema = z.object({
-  headline: text(120),
-  phone: text(40),
-  location: text(120),
-  website: text(300),
-  linkedin: text(300),
-  github: text(300),
-});
+export const profileSchema = personalSchema.omit({ fullName: true, email: true });
 export type Profile = z.output<typeof profileSchema>;
 
 const EMPTY: Profile = { headline: "", phone: "", location: "", website: "", linkedin: "", github: "" };

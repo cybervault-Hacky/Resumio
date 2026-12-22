@@ -3,10 +3,16 @@
 import { useSyncExternalStore } from "react";
 import { CircleAlert, CircleCheck, X } from "lucide-react";
 
+interface ToastAction {
+  label: string;
+  run: () => void;
+}
+
 interface Toast {
   id: number;
   message: string;
   tone: "success" | "danger";
+  action?: ToastAction;
 }
 
 let toasts: Toast[] = [];
@@ -24,10 +30,10 @@ function dismiss(id: number) {
 }
 
 /** Confirms something that finished. Errors that need action belong next to the control instead. */
-export function toast(message: string, tone: Toast["tone"] = "success") {
+export function toast(message: string, tone: Toast["tone"] = "success", action?: ToastAction) {
   const id = nextId++;
-  update([...toasts.slice(-2), { id, message, tone }]);
-  setTimeout(() => dismiss(id), tone === "danger" ? 8000 : 4000);
+  update([...toasts.slice(-2), { id, message, tone, action }]);
+  setTimeout(() => dismiss(id), tone === "danger" || action ? 8000 : 4000);
 }
 
 function subscribe(listener: () => void) {
@@ -57,6 +63,18 @@ export function Toaster() {
             <CircleAlert className="size-4.5 shrink-0 text-[#ff9d94]" aria-hidden="true" />
           )}
           <span className="min-w-0">{item.message}</span>
+          {item.action && (
+            <button
+              type="button"
+              onClick={() => {
+                item.action?.run();
+                dismiss(item.id);
+              }}
+              className="h-8 shrink-0 rounded-md px-2.5 font-semibold underline underline-offset-4 hover:bg-white/10"
+            >
+              {item.action.label}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => dismiss(item.id)}

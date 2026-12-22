@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
 import { authClient } from "@/lib/auth-client";
+import { loadPage } from "@/lib/load-page";
 import { authErrorMessage } from "./auth-error";
 import { PasswordField } from "./password-field";
 
@@ -27,8 +28,7 @@ export function LoginForm({ returnTo }: { returnTo: string }) {
       setPending(false);
       return;
     }
-    // A full page load, so nothing rendered for a signed-out visitor is reused.
-    window.location.assign(returnTo);
+    loadPage(returnTo);
   }
 
   return (

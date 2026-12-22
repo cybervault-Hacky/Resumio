@@ -57,7 +57,7 @@ export function ResumeActions({ id, title }: { id: string; title: string }) {
       <Menu
         label={`More actions for ${title}`}
         trigger={<Ellipsis className="size-5" aria-hidden="true" />}
-        triggerClassName={buttonClass("ghost", "sm", "w-9 px-0 text-muted")}
+        triggerClassName="inline-flex size-9 items-center justify-center rounded-lg text-muted hover:bg-ink/5 hover:text-ink"
       >
         {(close) => (
           <>

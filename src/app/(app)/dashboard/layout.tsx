@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LogoutButton } from "@/components/app/logout-button";
 import { MobileNav } from "@/components/app/mobile-nav";
 import { NavLinks } from "@/components/app/nav-links";
+import { RefreshStale } from "@/components/app/refresh-stale";
 import { Logo } from "@/components/logo";
 import { Toaster } from "@/components/ui/toast";
 import { requireUser } from "@/lib/session";
@@ -32,6 +33,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
       </aside>
       <MobileNav>{navigation}</MobileNav>
       <main className="mx-auto w-full max-w-5xl min-w-0 px-4 py-8 sm:px-8 sm:py-10">{children}</main>
+      <RefreshStale />
       <Toaster />
     </div>
   );

@@ -6,6 +6,7 @@ import { toast } from "@/components/ui/toast";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/cn";
 import { clearAllDrafts } from "@/lib/drafts";
+import { loadPage } from "@/lib/load-page";
 
 export function LogoutButton({ className }: { className?: string }) {
   const [pending, setPending] = useState(false);
@@ -19,7 +20,7 @@ export function LogoutButton({ className }: { className?: string }) {
       return;
     }
     clearAllDrafts();
-    window.location.assign("/login");
+    loadPage("/login");
   }
 
   return (

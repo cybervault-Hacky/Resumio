@@ -114,7 +114,7 @@ async function assertRoomForResume(tx: Transaction, userId: string) {
 
 function sectionValues(resumeId: string, section: Section, position: number) {
   const { id, type, title, isVisible, content } = section;
-  return { id, resumeId, type, title: title.trim(), isVisible, content, position };
+  return { id, resumeId, type, title, isVisible, content, position };
 }
 
 export async function createResume(
@@ -206,7 +206,7 @@ export async function saveResume(
     const { title, templateId, density, sections } = document;
     const [saved] = await tx
       .update(resumes)
-      .set({ title: title.trim(), templateId, density, version: version + 1, updatedAt: new Date() })
+      .set({ title, templateId, density, version: version + 1, updatedAt: new Date() })
       .where(eq(resumes.id, id))
       .returning({ version: resumes.version, updatedAt: resumes.updatedAt });
 

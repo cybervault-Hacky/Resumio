@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/field";
 import { Notice } from "@/components/ui/notice";
 import { authClient } from "@/lib/auth-client";
+import { loadPage } from "@/lib/load-page";
 import { authErrorMessage } from "./auth-error";
 import { PasswordField } from "./password-field";
 
@@ -28,7 +29,7 @@ export function SignupForm({ returnTo }: { returnTo: string }) {
       setPending(false);
       return;
     }
-    window.location.assign(returnTo);
+    loadPage(returnTo);
   }
 
   return (

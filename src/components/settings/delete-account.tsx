@@ -7,6 +7,7 @@ import { Dialog } from "@/components/ui/dialog";
 import { Notice } from "@/components/ui/notice";
 import { api, errorMessage } from "@/lib/api-client";
 import { clearAllDrafts } from "@/lib/drafts";
+import { loadPage } from "@/lib/load-page";
 
 export function DeleteAccount({ hasSubscription }: { hasSubscription: boolean }) {
   const [open, setOpen] = useState(false);
@@ -27,7 +28,7 @@ export function DeleteAccount({ hasSubscription }: { hasSubscription: boolean })
     try {
       await api("/api/account", { method: "DELETE", body: { password } });
       clearAllDrafts();
-      window.location.assign("/");
+      loadPage("/");
     } catch (cause) {
       setError(errorMessage(cause));
       setPending(false);
