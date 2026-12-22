@@ -4,6 +4,7 @@ import { formatInr, PLANS, type PlanId } from "@/config/plans";
 import { isCheckoutOpen } from "@/lib/billing/config";
 import { cn } from "@/lib/cn";
 import { CREATE_RESUME_HREF } from "./links";
+import { MagneticButton } from "./magnetic-button";
 
 const { free, pro } = PLANS;
 
@@ -79,13 +80,15 @@ export function PricingPlans() {
                   Not on sale yet
                 </p>
               ) : (
-                <ButtonLink
-                  className="mt-auto"
-                  variant={column.id === "pro" ? "primary" : "secondary"}
-                  href={isPaid ? `/signup?next=/dashboard/billing?plan=${column.id}` : CREATE_RESUME_HREF}
-                >
-                  {column.action}
-                </ButtonLink>
+                <MagneticButton className="mt-auto">
+                  <ButtonLink
+                    className="w-full"
+                    variant={column.id === "pro" ? "primary" : "secondary"}
+                    href={isPaid ? `/signup?next=/dashboard/billing?plan=${column.id}` : CREATE_RESUME_HREF}
+                  >
+                    {column.action}
+                  </ButtonLink>
+                </MagneticButton>
               )}
             </div>
           );
