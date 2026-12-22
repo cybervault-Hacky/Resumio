@@ -1,7 +1,7 @@
 import { contactLines, dateRange, displayUrl, splitSkills, toHref, toLines, type Contact } from "../format";
 import type { Section, TemplateId } from "../schema";
 import { Composer, type Theme } from "./composer";
-import { baseline, breakLines, placeLine, type Span } from "./flow";
+import { baseline, placeLine, type Span } from "./flow";
 
 export interface HeaderContent {
   name: string;
@@ -29,7 +29,8 @@ export interface TemplateDesign {
   theme: Theme;
   header(c: Composer, content: HeaderContent): void;
   heading(c: Composer, title: string, isFirst: boolean): void;
-  entry(c: Composer, entry: Entry, isFirst: boolean): void;
+  /** `isShort`: no entry in this section has more than a title, an organisation and a date. */
+  entry(c: Composer, entry: Entry, position: { isFirst: boolean; isShort: boolean }): void;
   /** Where body text starts, measured from the left margin. */
   indent(c: Composer): number;
   skills(c: Composer, groups: { name: string; skills: string }[]): void;
@@ -38,11 +39,15 @@ export interface TemplateDesign {
 /* ----------------------------------------------------------- Shared pieces */
 
 const join = (parts: string[], separator = ", ") =>
-  parts.map((part) => part.trim()).filter(Boolean).join(separator);
+  parts
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .join(separator);
 
-function description(c: Composer, entry: Entry, indent: number): void {
+/** `aloneGap` is the space above when the entry has no title line, only text. */
+function description(c: Composer, entry: Entry, indent: number, aloneGap?: number): void {
   if (entry.lines.length === 0) return;
-  const gap = c.theme.space.bullet + 1;
+  const gap = aloneGap ?? c.theme.space.bullet + 1;
   if (entry.bulleted || entry.lines.length > 1) c.bullets(entry.lines, { gap, indent });
   else c.paragraph([c.span(entry.lines[0]!, c.style())], { gap, indent });
 }
@@ -107,10 +112,7 @@ const professionalAts: TemplateDesign = {
   heading(c, title) {
     const { size, space, colors } = c.theme;
     const height = size * 1.62;
-    const line = breakLines(
-      [c.span(title.toUpperCase(), c.style("bold", { size: size * 1.02, tracking: 0.55 }))],
-      c.width,
-    )[0];
+    const line = c.oneLine(title.toUpperCase(), c.style("bold", { size: size * 1.02, tracking: 0.55 }));
     c.custom({
       tag: "h2",
       height: height + space.heading,
@@ -123,7 +125,7 @@ const professionalAts: TemplateDesign = {
     });
   },
 
-  entry(c, entry, isFirst) {
+  entry(c, entry, { isFirst, isShort }) {
     const { colors, space } = c.theme;
     const gap = isFirst ? 0 : space.entry;
     const date = c.span(entry.date, c.style());
@@ -131,27 +133,31 @@ const professionalAts: TemplateDesign = {
     const link = linkSpan(c, entry.link, colors.muted);
     const hasMore = entry.lines.length > 0;
 
-    // An entry without a description fits on one line: "Name, Issuer ... 2023".
-    if (!hasMore && !entry.place && !entry.note && !link) {
+    // Entries without descriptions fit on one line each: "Name, Issuer ... 2023".
+    if (isShort) {
       const spans = [c.span(entry.title || entry.org, c.style("bold"))];
       if (entry.title && entry.org) spans.push(c.span(`, ${entry.org}`, c.style()));
       c.split(spans, date, { tag: "h3", gap: isFirst ? 0 : space.bullet + 1.5 });
       return;
     }
-    const second = join([under, entry.note], "  |  ");
-    c.split([c.span(entry.title || under, c.style("bold"))], date, {
-      tag: "h3",
-      gap,
-      keepWithNext: Boolean((entry.title && second) || link || hasMore),
-    });
+    const [first = "", ...rest] = [entry.title, under, entry.note].filter(Boolean);
+    const second = join(rest, "  |  ");
+    const hasTitle = Boolean(first || date.text);
+    if (hasTitle) {
+      c.split(first ? [c.span(first, c.style("bold"))] : [], date, {
+        tag: "h3",
+        gap,
+        keepWithNext: Boolean(second || link || hasMore),
+      });
+    }
     const details: Span[] = [];
-    if (entry.title && second) details.push(c.span(second, c.style("regular", { color: colors.muted })));
+    if (second) details.push(c.span(second, c.style("regular", { color: colors.muted })));
     if (link) {
       if (details.length > 0) details.push(c.span("  |  ", c.style("regular", { color: colors.muted })));
       details.push(link);
     }
-    if (details.length > 0) c.paragraph(details, { keepWithNext: hasMore });
-    description(c, entry, 0);
+    if (details.length > 0) c.paragraph(details, { gap: hasTitle ? 0 : gap, keepWithNext: hasMore });
+    description(c, entry, 0, hasTitle || link ? undefined : gap);
   },
 
   skills: skillLines,
@@ -196,10 +202,7 @@ const modernMinimal: TemplateDesign = {
   heading(c, title) {
     const { size, space, colors } = c.theme;
     const height = size * 1.7;
-    const line = breakLines(
-      [c.span(title, c.style("bold", { size: size * 1.12, color: colors.accent }))],
-      c.width,
-    )[0];
+    const line = c.oneLine(title, c.style("bold", { size: size * 1.12, color: colors.accent }));
     c.custom({
       tag: "h2",
       height: height + space.heading,
@@ -209,7 +212,7 @@ const modernMinimal: TemplateDesign = {
     });
   },
 
-  entry(c, entry, isFirst) {
+  entry(c, entry, { isFirst, isShort }) {
     const { colors, space, size } = c.theme;
     const indent = this.indent(c);
     const hasMore = entry.lines.length > 0;
@@ -217,8 +220,7 @@ const modernMinimal: TemplateDesign = {
     const main: Span[][] = [];
     const link = linkSpan(c, entry.link, colors.accent);
 
-    // An entry without a description fits on one line: "Name, Issuer".
-    const isShort = !hasMore && !entry.place && !entry.note && !link;
+    // Entries without descriptions fit on one line each: "Name, Issuer".
     if (isShort) {
       const spans = [c.span(entry.title || entry.org, c.style("bold"))];
       if (entry.title && entry.org) spans.push(c.span(`, ${entry.org}`, muted));
@@ -238,7 +240,7 @@ const modernMinimal: TemplateDesign = {
       indent,
       gutter: size,
     });
-    description(c, entry, indent);
+    description(c, entry, indent, main.length > 0 || entry.date ? undefined : isFirst ? 0 : space.entry);
   },
 
   skills(c, groups) {
@@ -273,12 +275,15 @@ const executive: TemplateDesign = {
 
   header(c, { name, headline, contacts }) {
     const { size, colors, margin } = c.theme;
-    c.paragraph([c.span(name, c.style("regular", { size: size * 2.75, color: colors.accent, tracking: 0.2 }))], {
-      tag: "h1",
-      align: "center",
-      lineHeight: size * 3.05,
-      keepWithNext: true,
-    });
+    c.paragraph(
+      [c.span(name, c.style("regular", { size: size * 2.75, color: colors.accent, tracking: 0.2 }))],
+      {
+        tag: "h1",
+        align: "center",
+        lineHeight: size * 3.05,
+        keepWithNext: true,
+      },
+    );
     if (headline) {
       c.paragraph([c.span(headline, c.style("italic", { size: size * 1.2, color: colors.muted }))], {
         align: "center",
@@ -315,10 +320,10 @@ const executive: TemplateDesign = {
   heading(c, title, isFirst) {
     const { size, space, colors, margin } = c.theme;
     const height = size * 1.6;
-    const line = breakLines(
-      [c.span(title.toUpperCase(), c.style("bold", { size: size * 0.95, color: colors.accent, tracking: 1.3 }))],
-      c.width,
-    )[0];
+    const line = c.oneLine(
+      title.toUpperCase(),
+      c.style("bold", { size: size * 0.95, color: colors.accent, tracking: 1.3 }),
+    );
     const text = placeLine(line, { x: margin.x, width: c.width }, baseline(line, height), "center");
     const first = text[0];
     const items = [...text];
@@ -352,33 +357,41 @@ const executive: TemplateDesign = {
     });
   },
 
-  entry(c, entry, isFirst) {
+  entry(c, entry, { isFirst, isShort }) {
     const { colors, space } = c.theme;
     const hasMore = entry.lines.length > 0;
     const date = c.span(entry.date, c.style("regular", { color: colors.muted }));
     const italic = c.style("italic");
     const link = linkSpan(c, entry.link, colors.muted);
 
-    if (!hasMore && !entry.place && !entry.note && !link) {
-      const spans = [c.span(entry.title || entry.org, c.style("bold"))];
-      if (entry.title && entry.org) spans.push(c.span(`, ${entry.org}`, italic));
+    const [lead, support] = entry.isPosition ? [entry.org, entry.title] : [entry.title, entry.org];
+    if (isShort) {
+      const spans = [c.span(lead || support, c.style("bold"))];
+      if (lead && support) spans.push(c.span(`, ${support}`, italic));
       c.split(spans, date, { tag: "h3", gap: isFirst ? 0 : space.bullet + 1.5 });
       return;
     }
-    const [lead, support] = entry.isPosition ? [entry.org, entry.title] : [entry.title, entry.org];
-    const first = lead || support;
-    const second = join([lead ? support : "", entry.note]);
+    const gap = isFirst ? 0 : space.entry;
+    const [first = "", ...rest] = [lead, support, entry.note].filter(Boolean);
+    const second = join(rest);
     const place = c.span(entry.place, italic);
-    c.split([c.span(first, c.style("bold"))], date, {
-      tag: "h3",
-      gap: isFirst ? 0 : space.entry,
-      keepWithNext: Boolean(second || entry.place || link || hasMore),
-    });
-    if (second || entry.place) {
-      c.split(second ? [c.span(second, italic)] : [], place, { keepWithNext: Boolean(link || hasMore) });
+    const hasTitle = Boolean(first || date.text);
+    if (hasTitle) {
+      c.split(first ? [c.span(first, c.style("bold"))] : [], date, {
+        tag: "h3",
+        gap,
+        keepWithNext: Boolean(second || entry.place || link || hasMore),
+      });
     }
-    if (link) c.paragraph([link], { keepWithNext: hasMore });
-    description(c, entry, 0);
+    if (second || entry.place) {
+      c.split(second ? [c.span(second, italic)] : [], place, {
+        gap: hasTitle ? 0 : gap,
+        keepWithNext: Boolean(link || hasMore),
+      });
+    }
+    const hasLines = hasTitle || Boolean(second || entry.place);
+    if (link) c.paragraph([link], { gap: hasLines ? 0 : gap, keepWithNext: hasMore });
+    description(c, entry, 0, hasLines || link ? undefined : gap);
   },
 
   skills: skillLines,
@@ -420,7 +433,7 @@ export function toEntries(section: Section): Entry[] {
         }));
     case "education":
       return section.content.items
-        .filter((item) => hasText(item.degree, item.institution))
+        .filter((item) => hasText(item.degree, item.institution, item.score, item.description))
         .map((item) => ({
           ...blank,
           title: item.degree.trim(),
@@ -433,7 +446,7 @@ export function toEntries(section: Section): Entry[] {
         }));
     case "projects":
       return section.content.items
-        .filter((item) => hasText(item.name, item.description))
+        .filter((item) => hasText(item.name, item.technologies, item.link, item.description))
         .map((item) => ({
           ...blank,
           title: item.name.trim(),
@@ -445,7 +458,7 @@ export function toEntries(section: Section): Entry[] {
         }));
     case "certifications":
       return section.content.items
-        .filter((item) => hasText(item.name, item.issuer))
+        .filter((item) => hasText(item.name, item.issuer, item.link))
         .map((item) => ({
           ...blank,
           title: item.name.trim(),

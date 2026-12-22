@@ -71,8 +71,7 @@ export interface Line {
   width: number;
 }
 
-const widthOf = (text: string, style: TextStyle) =>
-  measure(text, style.font, style.size, style.tracking);
+const widthOf = (text: string, style: TextStyle) => measure(text, style.font, style.size, style.tracking);
 
 interface Word {
   pieces: Span[];
@@ -117,7 +116,10 @@ function splitWord(word: Word, maxWidth: number): Word[] {
     for (const char of piece.text) {
       const width = widthOf(run + char, piece.style);
       if (current.width + width > maxWidth && (run || current.pieces.length > 0)) {
-        if (run) current.pieces.push({ ...piece, text: run });
+        if (run) {
+          current.pieces.push({ ...piece, text: run });
+          current.width += widthOf(run, piece.style);
+        }
         parts.push(current);
         current = { pieces: [], width: 0 };
         run = char;
@@ -239,14 +241,11 @@ export function paginate(rows: Row[], margin: { top: number; bottom: number }): 
     page.contentBottom = y;
   };
 
-  for (let start = 0; start < rows.length; ) {
+  for (let start = 0; start < rows.length;) {
     let end = start;
     while (rows[end]!.keepWithNext && end + 1 < rows.length) end++;
     const group = rows.slice(start, end + 1);
-    const height = group.reduce(
-      (sum, row, i) => sum + row.height + (i === 0 && isEmpty() ? 0 : row.gap),
-      0,
-    );
+    const height = group.reduce((sum, row, i) => sum + row.height + (i === 0 && isEmpty() ? 0 : row.gap), 0);
     if (!isEmpty() && y + height > limit) nextPage();
     for (const row of group) {
       // Only reached inside a group that is taller than a whole page.

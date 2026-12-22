@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/app/page-header";
 import { ResumeActions } from "@/components/dashboard/resume-actions";
+import { MissingCharacters } from "@/components/resume/missing-characters";
 import { PageSvg } from "@/components/resume/page-svg";
 import { templateName } from "@/config/templates";
 import { isUuid } from "@/lib/api";
@@ -18,7 +19,7 @@ export default async function ResumePreviewPage({ params }: PageProps<"/dashboar
   const resume = isUuid(id) ? await getResume(user.id, id) : null;
   if (!resume) notFound();
   const { document } = resume;
-  const { pages } = layoutResume(document);
+  const { pages, missingCharacters } = layoutResume(document);
 
   return (
     <>
@@ -34,6 +35,7 @@ export default async function ResumePreviewPage({ params }: PageProps<"/dashboar
         {formatDate(resume.updatedAt)}.
       </PageHeader>
       <div className="flex flex-col gap-6 rounded-xl bg-desk p-3 sm:p-8">
+        <MissingCharacters characters={missingCharacters} />
         {pages.map((page, i) => (
           <div key={i} className="mx-auto w-full max-w-[50rem] shadow-paper">
             <PageSvg page={page} label={`Page ${i + 1} of ${pages.length}`} />

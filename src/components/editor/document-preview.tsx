@@ -1,8 +1,8 @@
 "use client";
 
 import { memo } from "react";
+import { MissingCharacters } from "@/components/resume/missing-characters";
 import { PageSvg } from "@/components/resume/page-svg";
-import { Notice } from "@/components/ui/notice";
 import type { Layout } from "@/lib/resume/layout";
 
 /** The finished pages, one below the other, as they will be in the PDF. */
@@ -10,15 +10,7 @@ export const DocumentPreview = memo(function DocumentPreview({ layout }: { layou
   const { pages, missingCharacters } = layout;
   return (
     <div className="mx-auto flex w-full max-w-[52rem] flex-col gap-4 sm:gap-6">
-      {missingCharacters.length > 0 && (
-        <Notice tone="warning">
-          This template cannot print {missingCharacters.length === 1 ? "this character" : "these characters"},
-          so {missingCharacters.length === 1 ? "it is" : "they are"} left out:{" "}
-          <span className="font-semibold">{missingCharacters.slice(0, 20).join(" ")}</span>
-          {missingCharacters.length > 20 && " and others"}. Resumio prints Latin letters, not Devanagari or
-          other Indian scripts.
-        </Notice>
-      )}
+      <MissingCharacters characters={missingCharacters} />
       {pages.map((page, i) => (
         <figure key={i}>
           <div className="shadow-paper">

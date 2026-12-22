@@ -97,6 +97,14 @@ export class Composer {
     return measure(span.text, span.style.font, span.style.size, span.style.tracking);
   }
 
+  /** One line across the page, in a smaller size if it would not fit otherwise. */
+  oneLine(text: string, style: TextStyle): Line | undefined {
+    const span = this.span(text, style);
+    const scale = Math.min(1, (this.width - 1) / this.measure(span));
+    const fitted = { ...style, size: style.size * scale, tracking: (style.tracking ?? 0) * scale };
+    return breakLines([scale < 1 ? { ...span, style: fitted } : span], this.width)[0];
+  }
+
   private box(indent = 0) {
     return { x: this.theme.margin.x + indent, width: this.width - indent };
   }
@@ -161,7 +169,8 @@ export class Composer {
     const box = this.box(indent);
     const rightWidth = right?.text ? this.measure(right) : 0;
     if (!right?.text || rightWidth > box.width * 0.45) {
-      if (left.length > 0) this.paragraph(left, { ...options, keepWithNext: right?.text ? true : keepWithNext });
+      if (left.length > 0)
+        this.paragraph(left, { ...options, keepWithNext: right?.text ? true : keepWithNext });
       if (right?.text) this.paragraph([right], { ...options, gap: left.length > 0 ? 0 : gap });
       return;
     }
@@ -176,10 +185,7 @@ export class Composer {
         height,
         gap: i === 0 ? gap : 0,
         keepWithNext: i === total - 1 ? keepWithNext : true,
-        items: [
-          ...placeLine(lines[i], box, y),
-          ...(i === 0 ? placeLine(rightLine, box, y, "right") : []),
-        ],
+        items: [...placeLine(lines[i], box, y), ...(i === 0 ? placeLine(rightLine, box, y, "right") : [])],
       });
     }
   }
@@ -199,10 +205,7 @@ export class Composer {
         height,
         gap: i === 0 ? gap : 0,
         keepWithNext: i === total - 1 ? keepWithNext : keepLine(i, total),
-        items: [
-          ...placeLine(labelLines[i], this.box(), y),
-          ...placeLine(mainLines[i], this.box(indent), y),
-        ],
+        items: [...placeLine(labelLines[i], this.box(), y), ...placeLine(mainLines[i], this.box(indent), y)],
       });
     }
   }

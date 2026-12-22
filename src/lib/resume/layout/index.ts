@@ -20,7 +20,10 @@ function composeSection(c: Composer, templateId: TemplateId, section: Section, i
   };
 
   if (section.type === "summary") {
-    const paragraphs = section.content.text.split("\n").map((line) => line.trim()).filter(Boolean);
+    const paragraphs = section.content.text
+      .split("\n")
+      .map((line) => line.trim())
+      .filter(Boolean);
     if (paragraphs.length === 0) return false;
     heading();
     paragraphs.forEach((paragraph, i) =>
@@ -53,14 +56,13 @@ function composeSection(c: Composer, templateId: TemplateId, section: Section, i
   const entries = toEntries(section);
   if (entries.length === 0) return false;
   heading();
-  entries.forEach((entry, i) => design.entry(c, entry, i === 0));
+  const isShort = entries.every(({ lines, place, note, link }) => lines.length === 0 && !place && !note && !link);
+  entries.forEach((entry, i) => design.entry(c, entry, { isFirst: i === 0, isShort }));
   return true;
 }
 
 /** Turns a resume into positioned text on A4 pages. The preview and the PDF both draw this. */
-export function layoutResume(
-  resume: Pick<ResumeDocument, "sections" | "templateId" | "density">,
-): Layout {
+export function layoutResume(resume: Pick<ResumeDocument, "sections" | "templateId" | "density">): Layout {
   const design = DESIGNS[resume.templateId];
   const c = new Composer(applyDensity(design.theme, resume.density));
   const header = headerContent(resume.sections.find((section) => section.type === "personal"));
