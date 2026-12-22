@@ -96,7 +96,7 @@ export default function HomePage() {
 
       <Section>
         <SectionHeading title="How it works" />
-        <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10">
+        <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-10 parallax-steps">
           {STEPS.map((step, i) => (
             <li key={step.title} className="border-t-2 border-ink pt-5">
               <span className="text-sm font-semibold text-muted">Step {i + 1}</span>

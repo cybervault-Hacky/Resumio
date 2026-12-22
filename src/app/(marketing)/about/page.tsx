@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FinalCta } from "@/components/marketing/final-cta";
+import { ScrollRevealText } from "@/components/marketing/scroll-reveal-text";
 import { PageIntro } from "@/components/marketing/section";
 
 export const metadata: Metadata = {
@@ -40,7 +41,9 @@ export default function AboutPage() {
           {PRINCIPLES.map((principle) => (
             <div key={principle.title} className="border-t border-line pt-6">
               <dt className="text-xl font-semibold tracking-[-0.015em]">{principle.title}</dt>
-              <dd className="mt-2 leading-relaxed text-muted">{principle.text}</dd>
+              <dd className="mt-2 leading-relaxed text-muted">
+                <ScrollRevealText text={principle.text} />
+              </dd>
             </div>
           ))}
         </dl>

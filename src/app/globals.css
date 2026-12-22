@@ -215,3 +215,83 @@
     opacity: 1 !important;
   }
 }
+
+/* ------------------------------------------------- Scroll text opacity */
+
+/* Words brighten in sequence as their paragraph scrolls up the page. A CSS
+   scroll-driven animation on a view() timeline: no JavaScript, no scroll
+   events, and the words stay plain text in the DOM throughout. The dimmed
+   state only ever applies where the browser understands scroll-driven
+   animations AND the visitor has not asked for reduced motion — everyone
+   else simply sees the paragraph fully visible. */
+@keyframes word-brighten {
+  from {
+    opacity: 0.3;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-reveal-word {
+      animation-name: word-brighten;
+      animation-fill-mode: both;
+      animation-timing-function: ease-out;
+      animation-timeline: view();
+      /* Set per word in ScrollRevealText: each starts at its own moment and
+         takes REVEAL_DURATION of the timeline to reach full opacity. */
+      animation-range: var(--reveal-start) calc(var(--reveal-start) + 22%);
+    }
+  }
+}
+
+/* -------------------------------------------------------- Text parallax */
+
+/* The three "How it works" columns drift past each other at slightly
+   different speeds while the section crosses the viewport, and settle into
+   line at the centre of the screen. A CSS scroll-driven animation on a
+   view() timeline: no JavaScript, no scroll events, and the columns only
+   ever move with transform, so nothing reflows. Reduced motion, and
+   browsers without scroll-driven animations, get the section exactly as
+   it is — the content never depends on the animation to be read. */
+@keyframes steps-drift {
+  from {
+    transform: translateY(var(--drift-from));
+  }
+
+  to {
+    transform: translateY(var(--drift-to));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .parallax-steps > li {
+      animation-name: steps-drift;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry exit;
+    }
+
+    /* Speeds differ, but every column crosses zero together at the
+       midpoint, so the row is aligned exactly when it is being read. */
+    .parallax-steps > li:nth-child(1) {
+      --drift-from: 14px;
+      --drift-to: -14px;
+    }
+
+    .parallax-steps > li:nth-child(2) {
+      --drift-from: 20px;
+      --drift-to: -20px;
+    }
+
+    .parallax-steps > li:nth-child(3) {
+      --drift-from: 8px;
+      --drift-to: -8px;
+    }
+  }
+}

@@ -11,5 +11,5 @@ export default defineConfig({
       "server-only": path("./tests/support/empty.ts"),
     },
   },
-  test: { include: ["tests/**/*.test.ts"] },
+  test: { include: ["tests/**/*.test.{ts,tsx}"] },
 });
