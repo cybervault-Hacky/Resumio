@@ -138,6 +138,11 @@ export function EditorShell<T>({
             "h-full overflow-y-auto overscroll-contain bg-desk px-3 py-4 sm:px-8 sm:py-8 lg:block",
             tab !== "preview" && "hidden",
           )}
+          // The preview holds no focusable content of its own, so without this
+          // the scroll area is unreachable by keyboard (WCAG 2.1.1).
+          tabIndex={0}
+          role="region"
+          aria-label="Live preview"
         >
           <div className="mb-4 lg:hidden">{controls("left")}</div>
           {(isWide || tab === "preview") && preview}

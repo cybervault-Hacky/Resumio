@@ -24,11 +24,11 @@ export function LetterCard({ letter }: { letter: StoredCoverLetter }) {
       </Link>
       <div className="flex flex-1 flex-col gap-3 border-t border-line p-4">
         <div className="min-w-0">
-          <h3 className="truncate font-semibold">
+          <h2 className="truncate font-semibold">
             <Link href={`/editor/cover-letters/${letter.id}`} className="hover:text-primary">
               {title}
             </Link>
-          </h3>
+          </h2>
           <p className="mt-0.5 truncate text-sm text-muted">{templateName(document.templateId)}</p>
           <p className="text-sm text-muted">
             Edited{" "}

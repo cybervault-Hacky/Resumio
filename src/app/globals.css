@@ -90,7 +90,9 @@
   --color-desk: #edf1f7;
 
   --color-ink: #172033;
-  --color-muted: #64748b;
+  /* Slightly darker than slate-500: #64748b only reaches 4.2:1 on the desk
+     background, under the 4.5:1 that WCAG 1.4.3 asks for normal text. */
+  --color-muted: #586a80;
   --color-line: #e8edf4;
   --color-field: #b9c4d3;
 

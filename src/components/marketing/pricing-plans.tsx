@@ -60,7 +60,7 @@ export function PricingPlans() {
                 i > 0 && "border-t border-line lg:border-t-0 lg:border-l",
               )}
             >
-              <h3 className="text-lg font-semibold">{plan.name}</h3>
+              <h2 className="text-lg font-semibold">{plan.name}</h2>
               <p className="mt-3 flex items-baseline gap-2">
                 <span className="text-4xl font-bold tracking-[-0.03em]">{formatInr(plan.priceInPaise)}</span>
                 <span className="text-muted">{column.period}</span>

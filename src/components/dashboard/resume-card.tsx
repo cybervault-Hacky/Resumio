@@ -23,11 +23,11 @@ export function ResumeCard({ resume }: { resume: StoredResume }) {
       </Link>
       <div className="flex flex-1 flex-col gap-3 border-t border-line p-4">
         <div className="min-w-0">
-          <h3 className="truncate font-semibold">
+          <h2 className="truncate font-semibold">
             <Link href={`/editor/${resume.id}`} className="hover:text-primary">
               {document.title}
             </Link>
-          </h3>
+          </h2>
           <p className="mt-0.5 truncate text-sm text-muted">
             {templateName(document.templateId)}
             {pages.length > 1 && `, ${pages.length} pages`}

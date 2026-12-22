@@ -16,8 +16,26 @@ interface MenuProps {
 /** A button that shows a short list of actions. Closes on Escape, outside clicks and blur. */
 export function Menu({ label, trigger, triggerClassName, align = "right", className, children }: MenuProps) {
   const [open, setOpen] = useState(false);
+  // Set when an item pick closes the menu: the picked item unmounts with the
+  // list, so focus must go back to the trigger (which a dialog opened next
+  // then remembers for its own close). Outside clicks and blur clear it, so
+  // they never steal focus back.
+  const [restoreFocus, setRestoreFocus] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const close = () => {
+    setOpen(false);
+    setRestoreFocus(true);
+  };
+
+  useEffect(() => {
+    // Only when focus was actually lost (the picked item unmounted with the
+    // list). If the action focused something itself — the rename field's
+    // autoFocus, for example — leave it alone.
+    if (!open && restoreFocus && (!document.activeElement || document.activeElement === document.body)) {
+      button.current?.focus();
+    }
+  }, [open, restoreFocus]);
 
   useEffect(() => {
     if (!open) return;
@@ -51,7 +69,10 @@ export function Menu({ label, trigger, triggerClassName, align = "right", classN
         type="button"
         aria-label={label}
         aria-expanded={open}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => {
+          setOpen((value) => !value);
+          setRestoreFocus(false);
+        }}
         className={triggerClassName}
       >
         {trigger}
@@ -64,7 +85,7 @@ export function Menu({ label, trigger, triggerClassName, align = "right", classN
             className,
           )}
         >
-          {children(() => setOpen(false))}
+          {children(close)}
         </div>
       )}
     </div>
