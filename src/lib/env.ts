@@ -48,6 +48,8 @@ export const env = {
 
   razorpay: {
     enabled: read("PAYMENTS_ENABLED") === "true",
+    /** Only ever pointed somewhere else by tests. */
+    baseUrl: (read("RAZORPAY_BASE_URL") ?? "https://api.razorpay.com").replace(/\/+$/, ""),
     keyId: read("RAZORPAY_KEY_ID"),
     keySecret: read("RAZORPAY_KEY_SECRET"),
     webhookSecret: read("RAZORPAY_WEBHOOK_SECRET"),

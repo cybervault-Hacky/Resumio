@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { users } from "@/db/schema";
 import { json, readJson, userRoute } from "@/lib/api";
 import { ApiError } from "@/lib/api-error";
+import { cancelForAccount } from "@/lib/billing/service";
 import { auth } from "@/lib/auth";
 import { enforceRateLimit } from "@/lib/rate-limit";
 
@@ -20,6 +21,8 @@ export const DELETE = userRoute(async ({ request, user }) => {
   }
 
   const signOut = await auth.api.signOut({ headers: request.headers, asResponse: true });
+  // The Terms promise that deleting the account cancels Pro, so nothing keeps being charged.
+  await cancelForAccount(user.id);
   await db.delete(users).where(eq(users.id, user.id));
 
   const response = json({ ok: true });
