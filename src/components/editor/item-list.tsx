@@ -16,6 +16,7 @@ import {
   type ListSection,
 } from "@/lib/resume/edit";
 import { MAX_ITEMS, type ItemOf, type ListSectionType, type ResumeDocument } from "@/lib/resume/schema";
+import { AiButton } from "./ai-button";
 import { ITEM_FORMS, type FieldSpec } from "./item-forms";
 import { Reorder } from "./reorder";
 
@@ -60,8 +61,21 @@ function ItemFields({ section, item, change }: ItemFieldsProps) {
       className,
     };
     if (field.kind === "textarea") {
+      const { type } = section;
+      const hasAi = (type === "experience" || type === "projects") && field.key === "description";
       return (
-        <TextAreaField key={field.key} {...shared} onChange={(event) => set(field.key, event.target.value)} />
+        <TextAreaField
+          key={field.key}
+          {...shared}
+          action={
+            hasAi && (
+              <AiButton target={{ kind: type, sectionId: section.id, itemId: item.id }}>
+                Write with AI
+              </AiButton>
+            )
+          }
+          onChange={(event) => set(field.key, event.target.value)}
+        />
       );
     }
     const isEndOfCurrentJob = field.key === "endDate" && values.isCurrent === true;
@@ -188,15 +202,20 @@ export function ItemList({ section, change }: { section: ListSection; change: Ch
         })}
       </ul>
       {items.length < MAX_ITEMS ? (
-        <Button
-          variant="secondary"
-          size="sm"
-          icon={<Plus className="size-4" aria-hidden="true" />}
-          onClick={add}
-          className="h-10 self-start"
-        >
-          {form.addLabel}
-        </Button>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Button
+            variant="secondary"
+            size="sm"
+            icon={<Plus className="size-4" aria-hidden="true" />}
+            onClick={add}
+            className="h-10"
+          >
+            {form.addLabel}
+          </Button>
+          {section.type === "skills" && (
+            <AiButton target={{ kind: "skills", sectionId: section.id }}>Suggest skills</AiButton>
+          )}
+        </div>
       ) : (
         <p className="text-sm text-muted">A section can hold up to {MAX_ITEMS} entries.</p>
       )}

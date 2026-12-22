@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import { SECTION_TITLES } from "@/lib/resume/defaults";
 import { editSection, isListSection, moveSection, removeSection, restoreSection } from "@/lib/resume/edit";
 import { LIMITS, type Personal, type Section, type SectionOf } from "@/lib/resume/schema";
+import { AiButton } from "./ai-button";
 import { ItemList, type Change } from "./item-list";
 import { Reorder } from "./reorder";
 
@@ -62,6 +63,7 @@ function SummaryFields({ section, change }: { section: SectionOf<"summary">; cha
       hint="Two or three sentences: who you are, what you are good at, and what you want next."
       value={section.content.text}
       maxLength={LIMITS.summary}
+      action={<AiButton target={{ kind: "summary", sectionId: section.id }}>Write with AI</AiButton>}
       onChange={(event) =>
         change((document) =>
           editSection(document, section.id, (current) =>

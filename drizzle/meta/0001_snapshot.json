@@ -1,6 +1,6 @@
 {
-  "id": "541cdc45-0fca-40f4-b56d-01ef6970d6d8",
-  "prevId": "f32b3242-a696-4087-bccc-9a38f3edf4f3",
+  "id": "e99576ff-0cd2-4146-8923-3ccc272ccb43",
+  "prevId": "e38668e2-175d-4672-a12c-1ae1af8994e1",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -183,6 +183,13 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true
+        },
+        "calls": {
+          "name": "calls",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "default": 1
         },
         "input_tokens": {
           "name": "input_tokens",

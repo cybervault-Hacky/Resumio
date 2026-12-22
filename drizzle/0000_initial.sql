@@ -20,6 +20,7 @@ CREATE TABLE "ai_usage" (
 	"feature" text NOT NULL,
 	"status" text NOT NULL,
 	"model" text NOT NULL,
+	"calls" integer DEFAULT 1 NOT NULL,
 	"input_tokens" integer,
 	"output_tokens" integer,
 	"error_code" text,

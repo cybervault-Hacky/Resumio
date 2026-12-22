@@ -32,7 +32,15 @@ export function SaveIndicator<T>({ status }: Pick<Props<T>, "status">) {
   );
 }
 
-function Strip({ tone, children, action }: { tone: "warning" | "danger"; children: ReactNode; action: ReactNode }) {
+function Strip({
+  tone,
+  children,
+  action,
+}: {
+  tone: "warning" | "danger";
+  children: ReactNode;
+  action: ReactNode;
+}) {
   return (
     <div
       role="alert"

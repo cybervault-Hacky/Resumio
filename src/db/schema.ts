@@ -239,6 +239,8 @@ export const aiUsage = pgTable(
     feature: text("feature").notNull(),
     status: text("status", { enum: ["pending", "succeeded", "failed"] }).notNull(),
     model: text("model").notNull(),
+    /** Requests sent to the AI provider, including retries. */
+    calls: integer("calls").notNull().default(1),
     inputTokens: integer("input_tokens"),
     outputTokens: integer("output_tokens"),
     errorCode: text("error_code"),

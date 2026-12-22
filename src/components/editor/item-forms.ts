@@ -73,8 +73,7 @@ export const ITEM_FORMS: { [T in ListSectionType]: ItemForm<T> } = {
     addLabel: "Add education",
     empty: "Add your highest or most recent qualification first.",
     heading: (item) => item.degree.trim() || item.institution.trim(),
-    detail: (item) =>
-      join(item.degree.trim() && item.institution, dateRange(item.startDate, item.endDate)),
+    detail: (item) => join(item.degree.trim() && item.institution, dateRange(item.startDate, item.endDate)),
     fields: [
       education("degree", "Degree or course", { placeholder: "B.Com. Accounting" }),
       education("institution", "School or university"),
@@ -91,7 +90,8 @@ export const ITEM_FORMS: { [T in ListSectionType]: ItemForm<T> } = {
   },
   skills: {
     addLabel: "Add skill group",
-    empty: "Group related skills, for example Languages, Tools and Methods. One group without a name is fine too.",
+    empty:
+      "Group related skills, for example Languages, Tools and Methods. One group without a name is fine too.",
     heading: (item) => item.name.trim() || item.skills.trim(),
     detail: () => "",
     fields: [
